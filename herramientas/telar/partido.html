@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset="utf-8"><style>@font-face{font-family:SG;src:url(/web/assets/archivo.woff2);font-weight:100 900;font-stretch:62% 125%}</style><body><p style="font:900 condensed 20px SG">x</p><pre id=o></pre><script>
+// Two equal scarves whose fringes meet: same stitch grid, same letter size, name centred on each.
+const CW=10,CH=9,R=32,CAP=19,BASE=26,F=52,q=8;
+const stripe=r=>r==1||r==30;
+// max: widest name allowed, in stitches. A longer name is knitted slightly narrower so every scarf keeps one length and letter height.
+function glyphs(t,max){const g=draw(t,1);return max&&g.cols>max?draw(t,max/g.cols):g}
+function draw(t,SQ){const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true}),f=`900 condensed ${CAP*q/.7}px SG`;x.font=f;x.letterSpacing=q*1.6+'px';const w=x.measureText(t).width*SQ;c.width=w+q;c.height=R*q;x.scale(SQ,1);x.font=f;x.letterSpacing=q*1.6+'px';x.fillText(t,0,BASE*q);
+ const cols=Math.ceil(w/q/(CW/CH)),d=x.getImageData(0,0,c.width,c.height).data,g=[];for(let r=0;r<R;r++){g[r]=[];for(let k=0;k<cols;k++){let a=0;for(let i=0;i<4;i++)for(let j=0;j<4;j++){const px=Math.floor((k+(i+.5)/4)*(CW/CH)*q),py=Math.floor((r+(j+.5)/4)*q);if(px<c.width)a+=d[(py*c.width+px)*4+3]}g[r][k]=a/16>120}}return{g,cols}}
+function scarf(G,cols,[dk,a,b,L=['#c3cddd','#f1f4f9','#fff'],fr=[a,b]],left){const{g}=G,off=Math.round((cols-G.cols)/2)+1,c=document.createElement('canvas'),x=c.getContext('2d'),W=cols*CW;c.width=W+F;c.height=R*CH;const X=left?F:0;
+ x.lineCap='round';x.lineWidth=8;for(let i=0;i<24;i++){const y=6+i*(c.height-12)/23,l=F-8-(i*7%5)*4,s=left?-1:1,e=left?F+6:W-6,z=left?F:W;x.strokeStyle=i%5==1?'#b7c3d6':i%2?fr[0]:fr[1];x.beginPath();x.moveTo(e,y);x.quadraticCurveTo(z+s*l*.5,y+(i%3-1)*5,z+s*l,y+(i%4-1.5)*5);x.stroke()}
+ x.fillStyle=dk;x.fillRect(X,0,W,c.height);
+ for(let r=0;r<R;r++)for(let k=0;k<cols;k++){const w=stripe(r)||(r>2&&g[r]&&g[r][k-off]);if(w){x.fillStyle=L[0];x.fillRect(X+k*CW,r*CH,CW,CH)}
+  for(const s of[-1,1]){x.save();x.translate(X+k*CW+CW/2+s*CW*.25,r*CH+CH*.5);x.rotate(s*-.5);x.fillStyle=w?(s<0?L[1]:L[2]):s<0?a:b;x.beginPath();x.ellipse(0,0,CW*.27,CH*.72,0,0,7);x.fill();x.restore()}}
+ return c}
+// Plain knit cut from the scarf's outer end; it repeats to carry the scarf to the edge of the screen.
+function plain(c,left){const p=document.createElement('canvas');p.width=4*CW;p.height=c.height;p.getContext('2d').drawImage(c,left?p.width-c.width:0,0);return p}
+document.fonts.load('900 condensed 20px SG').then(()=>{const A=glyphs('REAL BETIS'),B=glyphs('ALAVÉS'),n=Math.max(A.cols,B.cols)+14,
+ BETIS=['#005527','#00682f','#00853f'],WOOL=['#c3cddd','#f1f4f9','#fff'],FR=['#aebbd0','#dbe3ee'],
+ // slug: [name, colours, true when the scarf hangs on the right-hand (away) side]
+ MORE={'betis-fuera':['REAL BETIS',BETIS,true],espanyol:['ESPANYOL',['#0a4a8f','#0c5aa8','#1b74cb']],deportivo:['DEPORTIVO',['#123c8c','#1747a0','#2b62c4'],true],'real-madrid':['REAL MADRID',[...WOOL,['#141d42','#1c2857','#2a3a78'],FR]],elche:['ELCHE',[...WOOL,BETIS,FR],true],sevilla:['SEVILLA',['#8f0d18','#ab1220','#cc1f2d'],true]};
+ const all={betis:[scarf(A,n,BETIS)],alaves:[scarf(B,n,['#062f66','#083f86','#0d56ae'],true),true]},out={};
+ for(const[s,[t,c,l]]of Object.entries(MORE))all[s]=[scarf(glyphs(t,n-10),n,c,l),l];
+ for(const[s,[c,l]]of Object.entries(all)){out['duelo-'+s]=c.toDataURL();out['punto-'+s]=plain(c,l).toDataURL()}
+ o.textContent='JSON'+JSON.stringify(out)+'END'})
+</script>

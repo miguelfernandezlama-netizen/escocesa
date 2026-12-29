@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset="utf-8"><pre id=o></pre><script>
+// Repeating knit tile and fringe for the table bars. Live text sits on top, so stitches stay low contrast.
+const CW=10,CH=9,R=17,H=R*CH;
+function tile([bg,a,b,wbg,w1,w2]){const c=document.createElement('canvas'),x=c.getContext('2d');c.width=40;c.height=H;
+ for(let r=0;r<R;r++)for(let k=-1;k<5;k++){const w=r==1||r==R-2;if(k>=0&&k<4){x.fillStyle=w?wbg:bg;x.fillRect(k*CW,r*CH,CW,CH)}}
+ for(let r=0;r<R;r++)for(let k=-1;k<5;k++){const w=r==1||r==R-2;for(const s of[-1,1]){x.save();x.translate(k*CW+CW/2+s*CW*.25,r*CH+CH*.5);x.rotate(s*-.5);x.fillStyle=w?(s<0?w1:w2):s<0?a:b;x.beginPath();x.ellipse(0,0,CW*.27,CH*.72,0,0,7);x.fill();x.restore()}}
+ return c.toDataURL()}
+function fringe(cs){const c=document.createElement('canvas'),x=c.getContext('2d');c.width=48;c.height=H;x.lineCap='round';x.lineWidth=7;
+ for(let i=0;i<14;i++){const y=5+i*(H-10)/13,l=40-(i*7%5)*4;x.strokeStyle=cs[i%cs.length];x.beginPath();x.moveTo(-4,y);x.quadraticCurveTo(l*.5,y+(i%3-1)*4,l,y+(i%4-1.5)*4);x.stroke()}return c.toDataURL()}
+o.textContent='JSON'+JSON.stringify({'lana-verde':tile(['#005527','#00682f','#007a3a','#c3cddd','#f1f4f9','#fff']),'fleco-verde':fringe(['#00682f','#00853f','#fff','#00682f','#00853f']),
+'lana-clara':tile(['#e3e9f2','#f4f7fb','#fff','#8fa6c6','#a9bcd6','#b7c8df']),'fleco-claro':fringe(['#fff','#f4f7fb','#a9bcd6','#fff'])})+'END'
+</script>

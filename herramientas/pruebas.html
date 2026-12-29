@@ -1,0 +1,12 @@
+<body><pre id=o></pre><script>
+const w=ms=>new Promise(r=>setTimeout(r,ms)),out=[];
+async function load(u,wd){const f=document.createElement('iframe');f.style.cssText=`width:${wd}px;height:900px`;document.body.append(f);await new Promise(r=>{f.onload=r;f.src='/web/'+u});await w(80);f.contentDocument.getAnimations().forEach(a=>{if(a.effect.getComputedTiming().iterations!=Infinity)a.finish()});return f}
+(async()=>{localStorage.clear();
+// Button fringes hang outside the body on purpose, so buttons are judged by their text: it must fit inside with 30px at each side, on one line.
+const cut=(e,r)=>{if(!e.matches('.btn'))return e.scrollWidth>e.clientWidth+2;const g=e.ownerDocument.createRange();g.selectNodeContents(e);const t=g.getBoundingClientRect();return t.left<r.left+30||t.right>r.right-30||t.height>30};
+for(const wd of[360,768,1280])for(const l of['es','en'])for(const u of['index.html','partidos.html','partido.html?id=564803','partido.html?id=j20']){localStorage.setItem('lang',l);const f=await load(u,wd),d=f.contentDocument;const over=d.documentElement.scrollWidth-wd;const bad=[...d.querySelectorAll('a,button,h1,h2,p')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.right>wd+1||cut(e,r)&&getComputedStyle(e).display!='inline')}).map(e=>e.textContent.slice(0,25));if(over>0||bad.length||/undefined|Invalid|NaN/.test(d.body.innerText))out.push([wd,l,u,over,bad]);f.remove()}
+localStorage.setItem('lang','es');let f=await load('partidos.html',1200),d=f.contentDocument,q=s=>d.querySelector(s);
+out.push('rows '+d.querySelectorAll('.duels li').length);q('#next').click();out.push('p2 '+q('#pg').textContent+' '+q('.empty h2').textContent);q('[data-tab=res]').click();out.push('res '+q('.empty h2').textContent+' pager '+q('.pager').style.display);q('[data-tab=up]').click();out.push('back '+q('#pg').textContent+' prevDisabled '+q('#prev').disabled);
+q('[data-lang=en]').click();out.push('en '+q('h1').textContent+' '+q('.month h2').textContent+' '+d.documentElement.lang);q('#snow').click();f=await load('index.html',1200);d=f.contentDocument;out.push('persist '+d.querySelector('h1').textContent+' snowoff '+d.body.classList.contains('nosnow'));out.push('EN gaps '+[...d.querySelectorAll('[data-i]')].filter(e=>e.textContent=='undefined'||!e.textContent).length);
+document.querySelectorAll('iframe').forEach(x=>x.remove());localStorage.clear();o.textContent='DONE\n'+out.map(x=>JSON.stringify(x)).join('\n')})()
+</script>

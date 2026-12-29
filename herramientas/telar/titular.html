@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset="utf-8"><style>@font-face{font-family:SG;src:url(/web/assets/archivo.woff2);font-weight:100 900;font-stretch:62% 125%}</style><body><p style="font:900 condensed 20px SG">x</p><pre id=o></pre><script>
+// Renders each scarf stitch by stitch: glyphs are sampled on a knitting grid, one V per stitch.
+const CW=10,CH=9,R=36,CAP=20,BASE=30;
+function cloth(cols,on,main){const c=document.createElement('canvas'),x=c.getContext('2d');c.width=cols*CW;c.height=R*CH;
+ const sh=main=='g'?['#00682f','#00853f']:['#0055a3','#0a70cb'];x.fillStyle=main=='g'?'#005527':'#004788';x.fillRect(0,0,c.width,c.height);
+ for(let r=0;r<R;r++)for(let k=0;k<cols;k++){const w=on(k,r);if(w){x.fillStyle='#c3cddd';x.fillRect(k*CW,r*CH,CW,CH)}
+  for(const s of[-1,1]){x.save();x.translate(k*CW+CW/2+s*CW*.25,r*CH+CH*.5);x.rotate(s*-.5);x.fillStyle=w?(s<0?'#f1f4f9':'#fff'):sh[s<0?0:1];x.beginPath();x.ellipse(0,0,CW*.27,CH*.72,0,0,7);x.fill();x.restore()}}
+ return c}
+const stripe=r=>r==1||r==2||r==33||r==34;
+function glyphs(t){const q=8,c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true}),fs=CAP*q/.7;const f=`900 condensed ${fs}px SG`;x.font=f;const w=x.measureText(t).width+t.length*q*1.1;c.width=w;c.height=R*q;x.font=f;x.letterSpacing=q*1.1+'px';x.fillText(t,0,BASE*q);
+ const cols=Math.ceil(w/q/(CW/CH)),d=x.getImageData(0,0,c.width,c.height).data,g=[];for(let r=0;r<R;r++){g[r]=[];for(let k=0;k<cols;k++){let a=0,n=0;for(let i=0;i<4;i++)for(let j=0;j<4;j++){const px=Math.floor((k+(i+.5)/4)*(CW/CH)*q),py=Math.floor((r+(j+.5)/4)*q);if(px<c.width)a+=d[(py*c.width+px)*4+3];n++}g[r][k]=a/n>120}}return{g,cols}}
+function scarf(t,m){const{g,cols}=glyphs(t),pad=7,n=cols+pad,b=cloth(n,(k,r)=>stripe(r)||(r>3&&g[r]&&g[r][k]),m),F=66,c=document.createElement('canvas');c.width=b.width+F;c.height=b.height;const x=c.getContext('2d');
+ x.lineCap='round';for(let i=0;i<27;i++){const y=6+i*(b.height-12)/26,l=F-10-(i*7%5)*5;x.strokeStyle=i%5==1?'#b7c3d6':m=='g'?['#00682f','#00853f'][i%2]:['#0055a3','#0a70cb'][i%2];x.lineWidth=8;x.beginPath();x.moveTo(b.width-6,y);x.quadraticCurveTo(b.width+l*.5,y+(i%3-1)*5,b.width+l,y+(i%4-1.5)*5);x.stroke()}
+ x.drawImage(b,0,0);return c}
+document.fonts.load('900 condensed 20px SG').then(()=>{const out={};for(const[n,t,m]of[['beticos','BÉTICOS','g'],['partidos','PARTIDOS','g'],['matches','MATCHES','g'],['escocia','EN ESCOCIA','b'],['scotland','IN SCOTLAND','b']]){const c=scarf(t,m);out['bufanda-'+n]=c.toDataURL()}
+ out['punto-verde']=cloth(4,(k,r)=>stripe(r),'g').toDataURL();out['punto-azul']=cloth(4,(k,r)=>stripe(r),'b').toDataURL();o.textContent='JSON'+JSON.stringify(out)+'END'})
+</script>

@@ -1,0 +1,8 @@
+<!DOCTYPE html><meta charset="utf-8"><pre id=o></pre><script>
+// Plain knit tile and downward fringe for the scarf that hangs behind a menu item.
+const c=document.createElement('canvas'),x=c.getContext('2d');c.width=40;c.height=36;x.fillStyle='#005527';x.fillRect(0,0,40,36);
+for(let r=-1;r<5;r++)for(let k=-1;k<5;k++)for(const s of[-1,1]){x.save();x.translate(k*10+5+s*2.5,r*9+4.5);x.rotate(s*-.5);x.fillStyle=s<0?'#00682f':'#007a3a';x.beginPath();x.ellipse(0,0,2.7,6.5,0,0,7);x.fill();x.restore()}
+const f=document.createElement('canvas'),y=f.getContext('2d');f.width=96;f.height=40;y.lineCap='round';y.lineWidth=7;
+for(let i=0;i<8;i++){const p=6+i*12,l=34-(i*7%5)*3;y.strokeStyle=i%4==2?'#fff':i%2?'#00853f':'#00682f';y.beginPath();y.moveTo(p,-4);y.quadraticCurveTo(p+(i%3-1)*3,l*.5,p+(i%4-1.5)*2,l);y.stroke()}
+o.textContent='JSON'+JSON.stringify({'lana-lisa':c.toDataURL(),'fleco-abajo':f.toDataURL()})+'END'
+</script>

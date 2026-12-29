@@ -1,0 +1,13 @@
+# Local assistant and design tooling
+/.claude/
+/.atl/
+/.impeccable/
+
+# Secrets
+.env*
+*.pem
+*.key
+
+# System and generated files
+.DS_Store
+__pycache__/
