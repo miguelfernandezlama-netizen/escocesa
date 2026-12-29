@@ -128,7 +128,7 @@ Betis green and Scotland blue on white, with navy text and a touch of the purple
 
 ### Neutral
 
-- **Navy ink** (`ink`): text, footer and selected language.
+- **Navy ink** (`ink`): text and footer.
 - **Soft slate** (`soft`): secondary text.
 - **Mist** (`mist`): seasonal banner, table and "Tal día como hoy" section, matches list, match details.
 - **Hairline** (`line`): dividers. On mist sections it deepens to `#cbd5e5`.
@@ -211,7 +211,7 @@ The label is always live text, never knitted into the image. Focus is a 3px purp
 
 - **Menu scarf:** a green scarf hangs over the header behind the current page, and unrolls behind any item on hover or focus. Items at rest are plain text.
 - **Brand:** the signature at header size (see Signature). It never wraps.
-- **Language switch:** a mist pill; the selected language is ink.
+- **Language switch:** a small mist pill, 34px high with 13px labels; the selected language is green with white text. Its touch area is 44px high.
 - **Tabs:** upcoming matches and results, with a 3px green underline on the active one.
 
 ### Knitted headline

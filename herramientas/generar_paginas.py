@@ -3,7 +3,7 @@ MAP='https://maps.google.com/maps?q=Polwarth+Tavern+Edinburgh'
 i=lambda k,t,tag='span',x='':f'<{tag} data-i="{k}"{x}>{t}</{tag}>'
 def page(name,title,desc,main,cur=''):
     head=f'''<!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="description" content="{desc}"><link rel="icon" href="assets/escudo.jpg"><link rel="stylesheet" href="styles.css?v=16"></head><body>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="description" content="{desc}"><link rel="icon" href="assets/escudo.jpg"><link rel="stylesheet" href="styles.css?v=19"></head><body>
 <header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="assets/escudo.jpg" alt=""><span class="name">Peña <b>Bética</b> Escocesa <span class="motto" lang="es">No busques más <b>que no hay</b></span></span></a>
 <nav aria-label="Principal"><a class="home" href="index.html"{' aria-current="page"' if name=='index.html' else ''} data-i="nav_i">Inicio</a><a href="partidos.html"{cur} data-i="nav_m">Partidos</a><a href="https://betis-escocia.vercel.app/clasificacion" data-i="nav_t">Clasificación</a><a href="https://betis-escocia.vercel.app/la-pena" data-i="nav_p">La peña</a><a href="https://betis-escocia.vercel.app/historia" data-i="nav_h">Historia</a></nav>
 <div class="lang"><button data-lang="es" aria-pressed="true" aria-label="Español">ES</button><button data-lang="en" aria-pressed="false" aria-label="English">EN</button></div></div></header>
