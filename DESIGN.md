@@ -210,7 +210,7 @@ The label is always live text, never knitted into the image. Focus is a 3px purp
 ### Navigation
 
 - **Menu scarf:** a green scarf hangs over the header behind the current page, and unrolls behind any item on hover or focus. Items at rest are plain text.
-- **Brand:** crest, name and motto on one line block. It never wraps.
+- **Brand:** the signature at header size (see Signature). It never wraps.
 - **Language switch:** a mist pill; the selected language is ink.
 - **Tabs:** upcoming matches and results, with a 3px green underline on the active one.
 
@@ -265,9 +265,17 @@ Three instant prints hang from a cord on the green band and straighten on hover.
 
 The tartan has three uses: the field behind scarves (next match, matches title, match page), a 10px ribbon under the header and above the footer, and calendar bindings. Snow is seasonal, limited to the tartan field, and visitors can turn it off.
 
+### Signature
+
+Crest, "Peña **Bética** Escocesa" and the purple motto label under the name. It opens and closes every page.
+
+- **Header:** crest 56px (46px on phones), name 22px, motto 14.5px.
+- **Footer:** crest up to 136px, name up to 54px, motto up to 25px. The crest sits on a white cloth patch with 3px corners, because its navy would disappear into the background. Never recolour the crest.
+- The label keeps the tilt and stitching of the introduction, in proportion, but does not swing: only the introduction's label moves.
+
 ### Footer
 
-Navy. The cry "¡Viva er Betis manque pierda!" in large type beside round social links, then three columns on hairlines.
+Navy. The signature at closing size beside round social links, then three columns on hairlines. The first column is a single sentence about the peña, without a heading, because the signature already names it.
 
 ### Motion
 
