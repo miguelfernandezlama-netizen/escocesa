@@ -1,4 +1,4 @@
-import os; os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "web"))
+import os; os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs"))
 MAP='https://maps.google.com/maps?q=Polwarth+Tavern+Edinburgh'
 i=lambda k,t,tag='span',x='':f'<{tag} data-i="{k}"{x}>{t}</{tag}>'
 def page(name,title,desc,main,cur=''):

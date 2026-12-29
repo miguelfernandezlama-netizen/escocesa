@@ -142,7 +142,7 @@ Betis green and Scotland blue on white, with navy text and a touch of the purple
 
 ## Typography
 
-**All roles:** Archivo, self-hosted as one variable file (`web/assets/archivo.woff2`), with Helvetica Neue and Arial as fallbacks.
+**All roles:** Archivo, self-hosted as one variable file (`docs/assets/archivo.woff2`), with Helvetica Neue and Arial as fallbacks.
 
 Condensed and heavy, Archivo stands in for Helvetica Neue Condensed, the typeface of Real Betis's identity before the 2022 rebrand, which needs a paid licence.
 

@@ -1,6 +1,6 @@
 <body><pre id=o></pre><script>
 const w=ms=>new Promise(r=>setTimeout(r,ms)),out=[];
-async function load(u,wd){const f=document.createElement('iframe');f.style.cssText=`width:${wd}px;height:900px`;document.body.append(f);await new Promise(r=>{f.onload=r;f.src='/web/'+u});await w(80);f.contentDocument.getAnimations().forEach(a=>{if(a.effect.getComputedTiming().iterations!=Infinity)a.finish()});return f}
+async function load(u,wd){const f=document.createElement('iframe');f.style.cssText=`width:${wd}px;height:900px`;document.body.append(f);await new Promise(r=>{f.onload=r;f.src='/docs/'+u});await w(80);f.contentDocument.getAnimations().forEach(a=>{if(a.effect.getComputedTiming().iterations!=Infinity)a.finish()});return f}
 (async()=>{localStorage.clear();
 // Button fringes hang outside the body on purpose, so buttons are judged by their text: it must fit inside with 30px at each side, on one line.
 const cut=(e,r)=>{if(!e.matches('.btn'))return e.scrollWidth>e.clientWidth+2;const g=e.ownerDocument.createRange();g.selectNodeContents(e);const t=g.getBoundingClientRect();return t.left<r.left+30||t.right>r.right-30||t.height>30};

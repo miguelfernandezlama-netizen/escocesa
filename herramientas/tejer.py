@@ -1,8 +1,8 @@
 """Render the knitted images with headless Chrome and save them as PNG.
-Usage: python3 herramientas/tejer.py [output folder]   (default: web/assets)"""
+Usage: python3 herramientas/tejer.py [output folder]   (default: docs/assets)"""
 import base64, functools, http.server, json, os, re, shutil, subprocess, sys, tempfile, threading
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-OUT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(ROOT, "web", "assets")
+OUT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(ROOT, "docs", "assets")
 CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 
 class Quiet(http.server.SimpleHTTPRequestHandler):

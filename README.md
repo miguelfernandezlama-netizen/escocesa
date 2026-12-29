@@ -6,18 +6,18 @@ The current site is at https://betis-escocia.vercel.app/. This redesign is not c
 
 ## View it
 
-Open `web/index.html` in a browser, or serve the project:
+Open `docs/index.html` in a browser, or serve the project:
 
 ```sh
 python3 -m http.server
 ```
 
-Then go to http://localhost:8000/web/.
+Then go to http://localhost:8000/docs/.
 
 ## Structure
 
 ```text
-web/                      The site, ready to publish
+docs/                     The site, ready to publish
   index.html              Home (generated)
   partidos.html           Matches (generated)
   partido.html            Match details (generated)
@@ -42,10 +42,10 @@ The tools require Python 3; `tejer.py` also needs Google Chrome. Run them from t
 | Rebuild the three HTML pages | `python3 herramientas/generar_paginas.py` |
 | Re-knit every scarf image | `python3 herramientas/tejer.py` |
 
-- **Page content:** edit `herramientas/generar_paginas.py` and rebuild. Never edit the generated HTML. English text is in `web/site.js`.
-- **Styles:** edit `web/styles.css`, then raise the `?v=` number in `generar_paginas.py` and rebuild so browsers load the new version.
-- **Fixtures:** edit the `M` list in `web/site.js`.
-- **TV channel:** set `tv` for the match in `web/site.js`, using the UK broadcaster. Add `tvOpen:true` while its exact channel is unassigned. Leave `tv` out until it is announced.
+- **Page content:** edit `herramientas/generar_paginas.py` and rebuild. Never edit the generated HTML. English text is in `docs/site.js`.
+- **Styles:** edit `docs/styles.css`, then raise the `?v=` number in `generar_paginas.py` and rebuild so browsers load the new version.
+- **Fixtures:** edit the `M` list in `docs/site.js`.
+- **TV channel:** set `tv` for the match in `docs/site.js`, using the UK broadcaster. Add `tvOpen:true` while its exact channel is unassigned. Leave `tv` out until it is announced.
 - **New opponent:** add a line to `MORE` in `herramientas/telar/partido.html` with the name and three colours (dark, mid, light), and `true` if the scarf hangs on the right (away) side. The key is the team name in lower case, without accents and with hyphens. Then re-knit. Each opponent has one image, for the side it plays on in the current fixtures.
 - **Featured match on the home page:** change the image and its alternative text in `generar_paginas.py`.
 - **Knitted headlines:** edit the words in `herramientas/telar/titular.html` and re-knit.
